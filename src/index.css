@@ -1,0 +1,350 @@
+/* Super cute pastel CSS styling with scaled-up components, glassmorphism and animations */
+
+:root {
+  --bg-dark: #fff2f4;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --border-glow: rgba(255, 156, 178, 0.15);
+  --text-primary: #5a2e37;
+  --text-secondary: #8c5a65;
+  
+  --primary-pink: #ff7597;
+  --primary-coral: #ff917a;
+  --primary-lavender: #d6c5f7;
+  --primary-peach: #ffe0c5;
+  
+  --font-main: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none; /* Prevents text highlights during interactions */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(#ffeef0 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden; /* Prevent scrolls during button chase */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Background Glowing Blobs - Dreamy pastel style */
+.blob-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.6;
+  animation: floatBlobs 28s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, #ffcbd7 0%, rgba(255, 203, 215, 0) 75%);
+  top: -10%;
+  left: -10%;
+  animation-duration: 22s;
+}
+
+.blob-2 {
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--primary-lavender) 0%, rgba(214, 197, 247, 0) 75%);
+  bottom: -15%;
+  right: -10%;
+  animation-duration: 32s;
+  animation-delay: -6s;
+}
+
+.blob-3 {
+  width: 35vw;
+  height: 35vw;
+  background: radial-gradient(circle, var(--primary-peach) 0%, rgba(255, 224, 197, 0) 75%);
+  top: 30%;
+  left: 30%;
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+
+@keyframes floatBlobs {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(6%, 8%) scale(1.1) rotate(180deg);
+  }
+  100% {
+    transform: translate(-4%, -6%) scale(0.95) rotate(360deg);
+  }
+}
+
+/* Canvas overlay for particle systems */
+#particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* App Container - Expanded Width */
+.app-container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 520px;
+  perspective: 1000px;
+}
+
+/* Glassmorphic Card - Generous paddings and size */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 36px;
+  padding: 4rem 3rem;
+  text-align: center;
+  box-shadow: 
+    0 24px 60px rgba(255, 180, 195, 0.25),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+  opacity: 0;
+  display: none;
+}
+
+.card.active {
+  display: block;
+  opacity: 1;
+  animation: cardEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95) rotateX(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+  }
+}
+
+/* Emojis Layout - Super-sized emoji display */
+.emoji-wrapper {
+  font-size: 8.5rem;
+  margin-bottom: 2rem;
+  display: inline-block;
+  position: relative;
+  filter: drop-shadow(0 12px 24px rgba(255, 117, 151, 0.22));
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.emoji-wrapper:hover {
+  transform: scale(1.12) rotate(5deg);
+}
+
+.main-emoji {
+  display: inline-block;
+  animation: emojiWiggle 4s infinite ease-in-out;
+}
+
+@keyframes emojiWiggle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-3deg); }
+  75% { transform: translateY(-5px) rotate(3deg); }
+}
+
+/* Text Styling - Scaled up */
+.question-text {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  background: linear-gradient(135deg, #5a2e37 0%, #aa5465 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 3rem;
+}
+
+/* Buttons Section */
+.button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.8rem;
+  min-height: 80px;
+}
+
+/* Base Button Styles - Bigger and more touchable */
+.btn {
+  font-family: var(--font-main);
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 1.05rem 2.4rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 8px 20px rgba(255, 117, 151, 0.15);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.btn-icon {
+  font-size: 1.6rem;
+  transition: transform 0.25s ease;
+}
+
+/* Yes Button Details (Cute Strawberry Pink) */
+.btn-yes {
+  background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-coral) 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(255, 117, 151, 0.4);
+  animation: pulseButton 2s infinite;
+}
+
+.btn-yes:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(255, 117, 151, 0.55);
+}
+
+.btn-yes:hover .btn-icon {
+  transform: scale(1.3) rotate(10deg);
+}
+
+.btn-yes:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+@keyframes pulseButton {
+  0% {
+    box-shadow: 0 12px 30px rgba(255, 117, 151, 0.4), 0 0 0 0 rgba(255, 117, 151, 0.3);
+  }
+  70% {
+    box-shadow: 0 12px 30px rgba(255, 117, 151, 0.4), 0 0 0 14px rgba(255, 117, 151, 0);
+  }
+  100% {
+    box-shadow: 0 12px 30px rgba(255, 117, 151, 0.4), 0 0 0 0 rgba(255, 117, 151, 0);
+  }
+}
+
+/* No Button Details (Soft pastel lavender-rose) */
+.btn-no {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-secondary);
+  border: 1.5px solid rgba(255, 180, 195, 0.4);
+  z-index: 10;
+}
+
+.btn-no:hover {
+  background: #fff;
+  border-color: rgba(255, 117, 151, 0.6);
+  color: var(--text-primary);
+}
+
+/* Dynamic runaway state for No button - absolute relative to card */
+.btn-no.escaped {
+  position: absolute;
+  z-index: 99;
+  transition: top 0.22s cubic-bezier(0.25, 0.8, 0.25, 1), left 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 15px 35px rgba(255, 156, 178, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 117, 151, 0.5);
+  color: var(--text-primary);
+}
+
+/* Success Card details */
+.success-card {
+  padding: 4.5rem 3rem;
+}
+
+.success-emoji {
+  display: inline-block;
+}
+
+.animate-bounce {
+  animation: bounceEmoji 1.6s infinite alternate ease-in-out;
+}
+
+@keyframes bounceEmoji {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-15px) scale(1.06); }
+}
+
+.success-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--primary-pink) 0%, #aa5465 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.success-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 3rem;
+}
+
+/* Reset / Ask Again Button */
+.btn-reset {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid rgba(255, 180, 195, 0.5);
+  font-size: 1.15rem;
+  padding: 0.9rem 2rem;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.btn-reset:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-primary);
+  border-color: rgba(255, 117, 151, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Mobile Responsiveness tweaks */
+@media (max-width: 480px) {
+  .card {
+    padding: 3rem 1.8rem;
+  }
+  .question-text {
+    font-size: 2rem;
+  }
+  .btn {
+    padding: 0.9rem 1.8rem;
+    font-size: 1.15rem;
+  }
+  .emoji-wrapper {
+    font-size: 6.5rem;
+  }
+}
